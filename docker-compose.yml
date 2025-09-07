@@ -1,0 +1,24 @@
+services:
+  games-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '${PORT}:${PORT}'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${PORT}
+      GATEWAY_SERVICE_HOST: ${GATEWAY_SERVICE_HOST}
+      GATEWAY_SERVICE_PORT: ${GATEWAY_SERVICE_PORT}
+      AUTH_SERVICE_PORT: ${AUTH_SERVICE_PORT}
+      AUTH_SERVICE_HOST: ${AUTH_SERVICE_HOST}
+    command: npm run start:dev
+    networks:
+      - game-hub
+
+networks:
+  game-hub:
+    external: true
